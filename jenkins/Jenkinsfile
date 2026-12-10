@@ -1,0 +1,36 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Checking out source code'
+            }
+        }
+
+        stage('Build Order Service') {
+            steps {
+                sh 'docker build -t shipiq-order-service:v1 ./services/order-service'
+            }
+        }
+
+        stage('Build Shipment Service') {
+            steps {
+                sh 'docker build -t shipiq-shipment-service:v1 ./services/shipment-service'
+            }
+        }
+
+        stage('Build Tracking Service') {
+            steps {
+                sh 'docker build -t shipiq-tracking-service:v1 ./services/tracking-service'
+            }
+        }
+
+        stage('List Images') {
+            steps {
+                sh 'docker images'
+            }
+        }
+    }
+}
