@@ -1,0 +1,12 @@
+{
+  "name": "tracking-service",
+  "version": "1.0.0",
+  "description": "ShipIQ Tracking Service",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
