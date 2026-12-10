@@ -1,0 +1,19 @@
+services:
+
+  order-service:
+    image: shipiq-order-service:v1
+    container_name: order-service
+    ports:
+      - "3000:3000"
+
+  shipment-service:
+    image: shipiq-shipment-service:v1
+    container_name: shipment-service
+    ports:
+      - "3001:3001"
+
+  tracking-service:
+    image: shipiq-tracking-service:v1
+    container_name: tracking-service
+    ports:
+      - "3002:3002"
