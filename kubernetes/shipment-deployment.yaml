@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: shipment-service
+  namespace: shipiq
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: shipment-service
+
+  template:
+    metadata:
+      labels:
+        app: shipment-service
+
+    spec:
+      containers:
+      - name: shipment-service
+
+        image: shipiq-shipment-service:v1
+
+        ports:
+        - containerPort: 3001
