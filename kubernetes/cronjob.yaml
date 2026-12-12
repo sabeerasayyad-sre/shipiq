@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: CronJob
+
+metadata:
+  name: shipment-cleanup
+  namespace: shipiq
+
+spec:
+  schedule: "*/5 * * * *"
+
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: cleanup
+            image: busybox
+
+            command:
+            - /bin/sh
+            - -c
+            - echo "Running Shipment Cleanup"
+
+          restartPolicy: OnFailure
